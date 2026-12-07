@@ -1,6 +1,7 @@
 package com.duocuc.pagoflex.data.remote.api
 
-import com.duocuc.pagoflex.data.remote.dto.ReporteDTO
+import com.duocuc.pagoflex.data.remote.dto.ReporteRequestDTO
+import com.duocuc.pagoflex.data.remote.dto.ReporteResponseDTO
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -9,18 +10,27 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface PagoFlexApi {
+    // Reportes
     @GET("api/reportes")
-    suspend fun listarReportes(): List<ReporteDTO>
+    suspend fun listarReportes(): List<ReporteResponseDTO>
 
     @GET("api/reportes/{id}")
-    suspend fun obtenerReporte(@Path("id") id: Long): ReporteDTO
+    suspend fun obtenerReporte(@Path("id") id: Long): ReporteResponseDTO
 
     @POST("api/reportes")
-    suspend fun crearReporte(@Body reporte: ReporteRequestDTO): ReporteDTO
+    suspend fun crearReporte(@Body reporte: ReporteRequestDTO): ReporteResponseDTO
 
     @PUT("api/reportes/{id}")
-    suspend fun actualizarReporte(@Path("id") id: Long, @Body reporte: ReporteRequestDTO): ReporteDTO
+    suspend fun actualizarReporte(@Path("id") id: Long, @Body reporte: ReporteRequestDTO): ReporteResponseDTO
 
     @DELETE("api/reportes/{id}")
     suspend fun eliminarReporte(@Path("id") id: Long)
+
+    // Compromisos
+
+    @GET("/api/compromisos")
+    suspend fun listarCompromisos(): List<CompromisoResponseDTO>
+    // Usuarios
+
+    // Empresas
 }

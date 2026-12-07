@@ -1,6 +1,6 @@
 package com.duocuc.pagoflex.data.remote.dto
 
-data class ReporteDTO(
+data class ReporteResponseDTO(
     val reporteId: Long,
     val usuarioId: Long,
     val descripcion: String,
