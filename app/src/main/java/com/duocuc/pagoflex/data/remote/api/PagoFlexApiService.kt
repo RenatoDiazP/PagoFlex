@@ -1,5 +1,7 @@
 package com.duocuc.pagoflex.data.remote.api
 
+import com.duocuc.pagoflex.data.remote.dto.CompromisoRequestDTO
+import com.duocuc.pagoflex.data.remote.dto.CompromisoResponseDTO
 import com.duocuc.pagoflex.data.remote.dto.ReporteRequestDTO
 import com.duocuc.pagoflex.data.remote.dto.ReporteResponseDTO
 import retrofit2.http.Body
@@ -28,8 +30,14 @@ interface PagoFlexApi {
 
     // Compromisos
 
-    @GET("/api/compromisos")
+    @GET("api/compromisos")
     suspend fun listarCompromisos(): List<CompromisoResponseDTO>
+
+    @GET("api/compromisos/{id}")
+    suspend fun buscarCompromiso(@Path("id") id: Long): CompromisoResponseDTO
+
+    @POST("api/compromisos")
+    suspend fun crearCompromiso(@Body compromiso: CompromisoRequestDTO): CompromisoResponseDTO
     // Usuarios
 
     // Empresas
